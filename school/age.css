@@ -1,0 +1,129 @@
+/* The same palette runs through the site. Shape, typography and the first
+   manipulation change with the child’s selected class or book. */
+@media screen {
+ #paper{--round:12px;--tip:#ffecb5;--panel:#fffcf7;color:var(--ink)}
+ #paper[data-band="junior"]{--round:20px}
+ #paper[data-band="senior"]{--round:7px;--soft:#f0ece4;--panel:#fffdf9;font-variant-numeric:tabular-nums}
+ #paper .frontDeck [hidden],#paper #catalogBody[hidden]{display:none!important}
+ #paper .yardHeader{border-bottom:1px solid var(--line)}
+ #paper .yardHeader h1{font-weight:800;letter-spacing:.01em}
+ #paper .byPages{background:transparent;border:1.5px solid var(--pine);color:var(--pine);font-weight:650}
+ #paper .byPages:hover,#paper .byPages:focus-visible{background:var(--pine);color:#fff}
+ #paper .byPages .ic{color:inherit}
+ .yard .find label,.yard .byPages{border-radius:min(var(--round),12px)}
+ .yard .find label{border-color:#858697;background:var(--panel)}
+ #paper #grades{margin:14px 0 18px;gap:6px}
+ #paper #grades button{border-radius:min(14px,var(--round));line-height:1.25}
+ #paper #grades button:focus-visible{outline-offset:1px}
+ .yard #grades .on strong{color:#fff}
+ #paper .deckSwitch{margin-bottom:11px}
+ #paper .deckSwitch button[aria-pressed=true]{box-shadow:inset 0 -4px var(--butter)}
+ .yard #grades button:not(.on):hover{color:var(--ink);background:#ffedbd}
+ .yard .resume{border:1px solid var(--line)}
+ .yard .toTop{background:var(--pine);color:white}
+ #paper .groupToggle .symbol{color:var(--pine);font-weight:700}
+ #paper .retryShortcut{background:#fff0c7;color:var(--ink);border-radius:var(--round)}
+ .yard .parkShelf .toyStrip .peekLab{border-radius:var(--round)}
+ #paper .yardHeader h1 svg{color:var(--ink)}
+ .yard .pageFinder select,.yard input{accent-color:var(--pine)}
+ #paper .cta,#paper .labMove{border-radius:var(--round);box-shadow:none}
+ #gradeLab{display:grid;grid-template-areas:"heading stage" "readout stage" "actions stage";grid-template-columns:minmax(0,40fr) minmax(0,60fr);align-items:center;border-radius:var(--round);background:var(--panel);border:1px solid var(--line);overflow:hidden;margin:0 0 15px}
+ #gradeLab .labTitle,#gradeLab .labNumbers,#gradeLab .labKeys{margin-inline:clamp(18px,2vw,30px)}
+ #gradeLab .labTitle{grid-area:heading;padding-top:24px}
+ #gradeLab h2{font-size:clamp(22px,2.1vw,26px);color:var(--ink);font-weight:700;line-height:1.38;text-wrap:balance}
+ #gradeLab p{color:var(--muted);font-size:16px;margin-top:6px;line-height:1.52}
+ #gradeLab .openerLabel{display:flex;gap:8px;align-items:center;color:var(--pine);font-size:14px;font-weight:600;margin-bottom:10px}
+ #gradeLab .openerLabel:before{content:"";display:inline-block;width:23px;height:4px;background:var(--butter)}
+ #gradeLab .labFace{grid-area:stage;position:relative;display:grid;align-items:center;align-self:stretch;min-width:0;padding:6px 1%;background:#fffcf6}
+ #openDiagram{display:block;width:100%;cursor:grab;touch-action:none;user-select:none}
+ #openDiagram:active{cursor:grabbing}
+ #paper[data-level="1"] #openDiagram{cursor:pointer;touch-action:manipulation}
+ #gradeLab .labNumbers{grid-area:readout;display:grid;gap:2px;margin-block:12px 4px}
+ #openValue{font-size:18px;font-weight:650;line-height:1.45;color:var(--pine);font-variant-numeric:tabular-nums}
+ #openRange{cursor:pointer;width:100%;height:42px;accent-color:var(--pine);margin:0;touch-action:pan-y}
+ #gradeLab .labKeys{grid-area:actions;display:flex;justify-content:space-between;gap:6px;padding:6px 0 24px}
+ #gradeLab button{font-size:16px;min-height:48px;white-space:nowrap;gap:5px}
+ #gradeLab .labMove{background:var(--pine);color:white;padding:8px 19px}
+ #gradeLab .labOpen{color:var(--pine);padding-inline:4px}
+ #gradeLab .labOpen .ic{width:18px}
+ #paper[data-band="junior"] #gradeLab{background:#fff1ca;border:0}
+ #paper[data-band="junior"] #gradeLab .labFace{background:none;padding:8px 2%}
+ #paper[data-band="junior"] #gradeLab h2{font-size:26px;font-weight:850}
+ #paper[data-band="junior"] #gradeLab .labMove{background:#ffca42;color:var(--ink);box-shadow:0 3px #dd8726;font-size:18px}
+ #paper[data-band="junior"] :is(#gradeLab button,.cta,.railKeys button){min-height:56px}
+ #paper[data-band="junior"] .cap h1{font-weight:800}
+ #paper[data-band="junior"] .showFirst{border-radius:15px}
+ #paper[data-band="junior"] .option{border-radius:14px}
+ #paper[data-band="junior"] .question{line-height:1.58}
+ #paper[data-band="junior"] #phases i{display:none}
+ #paper[data-band="junior"] #phases button{font-size:16px;font-weight:650}
+ #paper[data-band="middle"] #gradeLab h2{font-weight:650}
+ #paper[data-band="middle"] #gradeLab .labFace{background-color:#fff8e5}
+ #paper[data-band="middle"] :is(.cap h1,.gameBoard h1){font-weight:650}
+ #paper[data-band="middle"] #phases i{font:600 14px system-ui;font-variant-numeric:tabular-nums}
+ #paper .pageLab{border-radius:var(--round)}
+ #paper .pageLab .labViewport{border-radius:min(12px,var(--round))}
+ #paper[data-band="junior"] .labTrack button,#paper[data-band="junior"] .labOptions button{min-height:54px;border-radius:15px}
+ #paper[data-band="middle"] .labTop strong{font-weight:650}
+ #paper[data-band="senior"] .pageLab{background:var(--panel);border-color:#cfccd0}
+ #paper[data-band="senior"] .labTop strong{font-weight:600}
+ #paper[data-band="senior"] .labTalk{background:var(--soft);border-left:3px solid var(--butter);border-radius:0;color:var(--ink)}
+ #paper[data-band="senior"] .labViewport{background:#fffefa;outline:1px solid var(--line)}
+ #paper[data-band="senior"] #gradeLab{border-color:#cdc9c2}
+ #paper[data-band="senior"] #gradeLab .labFace,#paper[data-band="senior"] :is(#board,.labStage){background-color:#fffefa;background-image:linear-gradient(#222b6710 1px,transparent 1px),linear-gradient(90deg,#222b6710 1px,transparent 1px);background-size:21px 21px;background-position:center}
+ #paper[data-band="senior"] :is(.labFace,#board):has(.unitSquareGrid){background-image:none}
+ #paper[data-band="senior"] :is(.cap h1,.gameBoard h1,#gradeLab h2,.yardHeader h1){font-weight:625;letter-spacing:0}
+ #paper[data-band="senior"] .cap{border-bottom:1px solid #8a8c9b}
+ #paper[data-band="senior"] :is(.option,.showFirst,.widen,.pageLab button,.byPages,.find label){border-radius:6px;box-shadow:none}
+ #paper[data-band="senior"] .showFirst{background:var(--soft);border:1px solid #9898a5;color:var(--ink)}
+ #paper[data-band="senior"] .question{font-weight:550;line-height:1.5}
+ #paper[data-band="senior"] #phases i{font:500 13px/1.4 ui-monospace,monospace}
+ #paper[data-band="senior"] #phases .on{font-weight:700}
+ #paper[data-band="senior"] :is(.groupName,.entry){font-weight:550}
+ #paper[data-band="senior"] .groupToggle .symbol{font-size:19px;font-weight:500}
+ #paper[data-band="senior"] .yardHeader h1 svg{display:none}
+ #paper[data-band="senior"] .yardHeader h1:before{content:"";width:7px;height:22px;background:var(--butter);display:inline-block}
+ #paper[data-band="senior"] .parkShelf .toyStrip .peekLab{border:1px solid var(--line);background:var(--panel)}
+ @media (hover:hover){
+  #paper #gradeLab .labMove:hover{background:#1c2240;color:white}
+  .yard .groupToggle:hover,.yard .entry:hover{background:#ffedbd}
+ }
+}
+@media screen and (max-width:800px){
+ #gradeLab{grid-template-areas:"heading" "stage" "readout" "actions";grid-template-columns:minmax(0,1fr);margin-bottom:10px}
+ #gradeLab .labTitle{padding-top:16px}
+ #gradeLab .labTitle,#gradeLab .labNumbers,#gradeLab .labKeys{margin-inline:16px}
+ #gradeLab .labFace{margin:10px 0 0;padding:0}
+ #openDiagram{max-height:206px}
+ #gradeLab h2{font-size:clamp(19px,5.2vw,24px)}
+ #gradeLab p{font-size:15px;margin-top:3px}
+ #gradeLab .openerLabel{margin:0 0 6px}
+ #gradeLab .labNumbers{margin-top:9px;margin-bottom:0;text-align:center}
+ #openValue{font-size:17px}
+ #gradeLab .labKeys{padding:4px 0 13px}
+ #gradeLab .labMove{padding:7px 16px}
+ #paper[data-band="junior"] #gradeLab h2{font-size:23px}
+ #paper[data-band="junior"] #gradeLab .labFace{margin:2px 0 0}
+ #paper[data-band="junior"] #gradeLab .labKeys{padding:7px 0 18px}
+ #paper[data-band="senior"] .cap h1{font-size:25px}
+}
+@media screen and (max-width:730px){
+ #paper .yardHeader{border:0;margin-bottom:0}
+ #paper #grades{margin:13px 0 16px;gap:5px}
+ #paper #grades button{min-height:52px;padding:3px 0 5px;font-size:13px;gap:0}
+ #paper #grades strong{font-size:19px;line-height:23px}
+ #paper .deckSwitch{margin:-8px 0 9px}
+ #paper .resume{margin-top:0}
+ #paper .yardHeader h1{font-size:19px}
+}
+@media screen and (max-width:365px){
+ #paper #grades{gap:4px}
+ #paper .yardHeader h1{font-size:17px}
+ #paper #grades button{min-height:48px}
+ #gradeLab .labTitle,#gradeLab .labNumbers,#gradeLab .labKeys{margin-inline:12px}
+ #gradeLab .labMove{padding-inline:12px}
+ #gradeLab .labKeys button{font-size:15px}
+ #paper[data-band="junior"] #phases button{font-size:14px}
+ #gradeLab p{font-size:14px}
+ #gradeLab .labKeys{gap:4px}
+}

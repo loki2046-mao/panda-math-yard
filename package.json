@@ -1,0 +1,14 @@
+{
+  "name": "panda-math-yard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "会动的算式 · 一到六年级的小学数学互动课",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {"node": ">=22.13"},
+  "scripts": {
+    "build": "python3 -B build.py && python3 -B build_tool.py && python3 -B build_school.py",
+    "test": "node checks/check.cjs",
+    "test:ui": "node checks/check.cjs --dom"
+  },
+  "devDependencies": {"linkedom":"0.18.13"}
+}

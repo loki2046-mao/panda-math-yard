@@ -1,0 +1,165 @@
+.shortGrade{display:none}
+@media screen and (max-width:445px){
+ #grades .longGrade{display:none}
+ #grades .shortGrade{display:inline}
+ #grades .shortGrade{font-size:clamp(14px,4vw,16px);font-variant-numeric:tabular-nums}
+}
+/* The paper and navigation have their own inks. Number diagrams keep their colour keys. */
+@media screen{
+ button,input,select,textarea,summary{-webkit-tap-highlight-color:#bb51272b}
+ :focus-visible{outline:3px solid var(--pine);outline-offset:3px}
+ .mast{display:grid;grid-template-columns:max-content minmax(95px,1fr) minmax(349px,46%);align-items:center;column-gap:14px;padding-bottom:19px}
+ .eyebrow{display:flex;align-items:center;gap:9px;font:650 15px/1.4 system-ui,"PingFang SC",sans-serif;color:var(--pine);letter-spacing:.075em}
+ .eyebrow:before{content:"";width:19px;height:14px;background:repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 7px);transform:skew(-17deg)}
+ .mast h1,.tryTwo h1{color:var(--ink);letter-spacing:.03em;line-height:1.27;margin:6px 0 0}
+ .mast h1{padding-inline-end:.2em}
+ .storySheet .storyText,.storyName small,.gameBoard>p{text-wrap:pretty}
+ .mast h1 span:before,.tryTwo h1 span:before{background:var(--butter);inset:73% -4% 3% -4%;clip-path:polygon(0 14%,78% 0,99% 12%,97% 34%,100% 45%,97% 71%,100% 89%,67% 83%,13% 100%,0 94%,2% 54%)}
+ .paperPlane{width:100%;max-width:191px;justify-self:start;margin:0;align-self:center;overflow:visible}
+ .find{width:100%;margin:0;min-width:0}
+ .findLine{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:stretch}
+ .find label{border:1.5px solid var(--edge);background:var(--card);box-shadow:none;border-radius:10px;min-width:0;padding:0 12px;gap:9px}
+ .find label:focus-within{border-color:var(--pine);box-shadow:0 0 0 3px #efc95e70}
+ .find .ic{width:21px;height:21px}
+ .byPages{border-radius:10px;background:var(--pine);gap:7px;min-height:46px;color:white;white-space:nowrap;padding:0 13px;font-size:16px;letter-spacing:.015em}
+ .byPages .ic{color:var(--butter)}
+ #meta{color:var(--muted);gap:17px;margin:1px 0 0;font-size:15px}
+ #meta button{min-height:44px;gap:4px}
+ #meta .on{color:var(--pine)}
+ #meta button:last-child:nth-child(3){color:var(--pine)}
+ #topicTips{margin:9px 0 4px;gap:4px 7px}
+ .topicTip{border-radius:6px;background:var(--soft);color:var(--ink)}
+ #grades{display:grid;grid-template-columns:.85fr repeat(6,1fr);border:0;border-bottom:1.5px solid var(--edge);gap:2px}
+ #grades button{font:650 18px/1.25 system-ui,"PingFang SC",sans-serif;height:48px;min-width:0;color:var(--ink);letter-spacing:0;border-radius:9px 9px 0 0;white-space:nowrap}
+ #grades button.on{background:var(--pine);color:var(--paper)}
+ #domains{padding:4px 0;display:flex;gap:2px 9px;justify-content:space-between}
+ #domains button{font-size:16px;min-height:44px}
+ #domains .on{color:var(--pine)}
+ #domains .on:after,#phases .on:after{bottom:3px;height:3px;background:var(--butter);transform:none;border-radius:0}
+ .specials{padding:19px 0;margin:7px 0 23px;gap:0;border-block:1px solid var(--rule)}
+ .specials .feature{background:none;min-height:100px;border-radius:0;box-shadow:none;padding:6px 9px;gap:5px;color:var(--ink)}
+ .specials .feature+.feature{border-left:1px dashed var(--line)}
+ .feature>svg{width:42%;max-width:120px}
+ .feature b{font:normal 23px/1.35 var(--display)}
+ .feature small{color:var(--muted);font-size:15px}
+ .feature span{gap:4px}
+ .parkShelf{margin:12px 0 28px}
+ .parkBar b,.listhead h2,.ribbon b{color:var(--ink)}
+ .parkBar b,.listhead h2{font-size:26px;letter-spacing:.02em}
+ .parkBar b:before,.listhead h2:before{content:"";display:inline-block;width:6px;height:.76em;border-radius:1px;background:var(--butter);margin-right:10px;transform:rotate(8deg)}
+ .parkBar .text,.listhead .text{font-size:15px;min-height:44px}
+ .parkList{gap:0 22px}
+ .parkList .labLink,.lessonGroup .entry{background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--line);box-shadow:none;min-height:56px;padding:11px 4px;border-radius:0}
+ .parkList .labLink .ic{color:var(--pine);width:17px}
+ .parkList .peekLab{padding:10px 5px;gap:8px;min-height:77px;font-size:17px;line-height:1.48}
+ .parkShelf summary{border-bottom:1px dashed var(--line);padding:14px 6px;justify-content:center}
+ .parkShelf details[open] summary,.readHelper[open] summary,.tryTwo details[open] summary{margin-right:0}
+ .listhead{border-color:var(--edge);border-width:1.5px}
+ .ribbon{margin:20px 0 5px}
+ .entry{line-height:1.55}
+ .chapter .entry{border-bottom:1px dashed var(--rule)}
+ .chapter .entry .ic{min-width:14px;flex:none}
+ .topline .text,.topline .star{min-height:44px}
+ #phases .on{color:var(--pine)}
+ .cap{border-color:var(--rule);border-width:1.5px}
+ .goal,.touchline span,.gameBoard>p{color:var(--ink)}
+ .bookSeries{background:var(--soft);border:0;border-radius:9px}
+ .bookPick select,#leaf,.bookSeries select,.toolbox2 input{border-color:var(--muted);background-color:var(--card)}
+ .seriesInfo,.altBook,.pepNote,.volumes #pageNote:not(:empty){line-height:1.65}
+ .volumes .lessonGroup{border-top:1.5px solid var(--edge)}
+ .pageLab{border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+ .pageLab .labTalk{border-radius:2px 8px 8px 2px}
+ .pageLab .labTrack input{accent-color:var(--pine)}
+ .pageLab .labTrack input::-moz-range-track{background:var(--muted)}
+ .checkpoint,.related button,.widen,.seeBook,.pageEntry,.toolbox2 button.secondary{background-color:var(--soft)}
+ .readHelper{background-color:#f7edce}
+ .readLab .readChoices .readKey{color:var(--muted);font-size:16px;margin-top:7px}
+ .readLab .readPair button:not(.readMiss){background:var(--card);border-color:var(--edge);box-shadow:0 2px 0 var(--line)}
+ .readLab .storyTabs button,.bodyRulers .brModes button{border-radius:9px}
+ .readLab .storyTabs button:not([aria-pressed=true]){background:var(--card);color:var(--ink)}
+ .readWin,.brTry .brCompare:not(:empty){background:#e6efdc}
+ .readCalc button,.readFoot button,.bodyRulers .brKeys button,.gameKeys button,.guessForm button,.pageLab button{border-radius:9px}
+ .cta,.bodyRulers .brKeys [data-ruler-next],.readCalc button{border-radius:9px;box-shadow:0 2px 0 var(--ink)}
+ .familyTools{display:grid;grid-template-columns:1fr 1fr;min-width:0;margin:14px 0 20px;padding:14px 0;gap:0;border-block:1px solid var(--rule)}
+ .familyTools .storyStart{display:grid;grid-template-columns:minmax(88px,35%) minmax(0,1fr) 22px;gap:13px;min-width:0;align-items:center;line-height:1.4;text-align:left;padding:12px 14px 12px 6px;margin:0;box-shadow:none;border:0;background:none;color:var(--ink);border-radius:0}
+ .familyTools .storyStart+.storyStart{border-left:1px dashed var(--line);padding-left:17px}
+ .familyTools .storyFigure{width:100%;height:auto;max-width:210px;overflow:visible}
+ .storyName b,.storyName small{display:block}
+ .storyName b{font:normal 24px/1.36 var(--display);letter-spacing:.02em;color:var(--ink);margin-bottom:7px}
+ .storyName small{font-size:16px;font-weight:500;line-height:1.63;color:var(--muted);text-wrap:pretty}
+ .storyStart .ic{width:20px;max-width:100%;height:20px;color:var(--pine);transition:transform .2s}
+ .storyStart .ic path{stroke-width:2.8}
+ .familyTools .storyStart:active .ic{transform:translateX(3px)}
+}
+@media screen and (max-width:1020px){
+ .mast{grid-template-columns:max-content minmax(0,1fr) minmax(305px,46%);gap:10px}
+ .mast h1{font-size:43px}
+ .feature b{font-size:21px}
+ .familyTools .storyStart{gap:9px;grid-template-columns:32% minmax(0,1fr) 18px;padding:8px}
+ .storyName b{font-size:22px}
+}
+@media screen and (max-width:800px){
+ .familyTools{grid-template-columns:1fr;padding:0}
+ .familyTools .storyStart,.familyTools .storyStart+.storyStart{padding:18px 4px 18px 0;gap:15px;border-left:0;grid-template-columns:31% minmax(0,1fr) 20px}
+ .familyTools .storyStart+.storyStart{border-top:1px dashed var(--line)}
+}
+@media screen and (max-width:730px){
+ .mast{grid-template-columns:max-content 1fr;gap:13px 8px;padding:5px 0 9px}
+ .mast h1{font-size:clamp(32px,9.7vw,43px);line-height:1.18}
+ .eyebrow{font-size:14px}
+ .eyebrow:before{width:17px}
+ .paperPlane{width:100%;max-width:144px;justify-self:end}
+ .findLine{gap:8px}
+ .find label{padding-inline:9px;gap:7px}
+ .find .ic{width:18px;height:18px}
+ #query{min-height:44px;font-size:16px}
+ .byPages{gap:5px;padding:0 10px}
+ #meta{font-size:14px;gap:14px}
+ #grades{gap:0;margin-inline:-3px}
+ #grades button{font-size:clamp(14px,4.1vw,17px);min-height:44px;height:44px}
+ #domains{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:4px 0}
+ #domains button{font-size:16px}
+ .specials{margin:4px 0 13px;padding:13px 0 15px}
+ .specials .feature{padding:0 2px;gap:4px;min-height:90px}
+ .feature>svg{width:85%;max-width:97px}
+ .feature b{font:650 clamp(14px,4.22vw,18px)/1.4 system-ui,"PingFang SC",sans-serif;white-space:nowrap}
+ .parkBar b,.listhead h2{font-size:23px}
+ .parkShelf{margin:8px 0 20px}
+ .parkList{margin:0}
+ .parkList .peekLab{padding:10px 0;gap:11px;font-size:16px}
+ .parkList .labLink span{line-height:1.5}
+ .storyName b{font-size:clamp(21px,6.2vw,26px)}
+ .familyTools{margin:6px 0 19px}
+ .gameBoard h1,.cap h1{color:var(--ink)}
+ .gameBoard h1{font-size:31px}
+ .gameBoard{margin-top:9px}
+ .cap h1{font-size:28px}
+ .volumes .cap{margin:9px 0 14px}
+ .volumes .seriesInfo,.volumes .pepNote{font-size:16px}
+ #phases button{min-height:44px}
+}
+@media screen and (max-width:365px){
+ .byPages{padding:0 9px;font-size:15px}
+ .byPages .ic{display:none}
+ .find label{padding-inline:7px}
+ .findLine{gap:6px}
+ #meta{gap:11px}
+ #domains button{font-size:15px}
+ .familyTools .storyStart,.familyTools .storyStart+.storyStart{gap:9px;padding:17px 0;grid-template-columns:30% minmax(0,1fr) 16px}
+ .storyName b{font-size:21px}
+ .storyName small{font-size:16px}
+ .storyStart .ic{width:16px}
+}
+@media screen and (hover:hover){
+ .byPages:hover,.cta:hover{background:var(--ink);color:white}
+ .specials .feature:hover,.familyTools button:hover{color:var(--pine);transform:none;box-shadow:none;background-color:#faf3df}
+ .parkList .labLink:hover,.lessonGroup .entry:hover,.chapter .entry:hover,.storyTabs button:hover{background:#f9efd5}
+ .storyTabs button[aria-pressed=true]:hover{background:var(--pine)}
+ .storyStart:hover .ic{transform:translateX(3px)}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ .airMail{transform-origin:145px 62px;animation:liftOff 1.2s ease-out both}
+ @keyframes liftOff{0%{transform:translate(-15px,7px) rotate(-7deg)}68%{transform:translate(2px,-3px) rotate(1.6deg)}100%{transform:none}}
+ .countBead{animation:slideBead .45s ease-out calc(.13s + .065s * var(--n)) both}
+ @keyframes slideBead{0%{transform:translateX(-7px)}100%{transform:none}}
+}

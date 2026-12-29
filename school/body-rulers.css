@@ -1,0 +1,63 @@
+/* Scoped to the mobile body-measurements lesson. */
+.bodyRulers{font-size:17px;line-height:1.55;--br-ink:var(--ink);--br-green:var(--ok);--br-blue:var(--pine);color:var(--br-ink)}
+.bodyRulers [hidden]{display:none!important}
+.bodyRulers svg{display:block;width:100%;height:auto;pointer-events:none;user-select:none;-webkit-user-select:none}
+.bodyRulers button{border:2px solid var(--edge);background:#fff;color:var(--pine);border-radius:13px;padding:6px 11px;min-height:44px;line-height:1.25}
+.bodyRulers button:active{transform:scale(.98)}
+.bodyRulers .brModes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:8px 0 11px}
+.bodyRulers .brModes button{display:grid;gap:1px;justify-items:center;padding:3px 0 5px;font-size:20px;font-weight:730;box-shadow:0 2px 0 var(--line)}
+.bodyRulers .brModes small{font:600 15px/1.25 system-ui,sans-serif}
+.bodyRulers .brModes [aria-pressed=true]{color:var(--ink);background:var(--butter);border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.bodyRulers .brShow,.bodyRulers .brBench,.bodyRulers .brTry,.bodyRulers .brStory{border-radius:19px;margin-top:12px}
+.bodyRulers .brShow{overflow:hidden;background:#fbefd0}
+.bodyRulers button[data-ruler-film],.bodyRulers button[data-ruler-strip]{display:block;padding:0;border:0;background:none;border-radius:7px;width:100%;margin:0 auto}
+.bodyRulers button[data-ruler-film]{max-width:422px;padding-top:4px}
+.bodyRulers button[data-ruler-strip]{touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.bodyRulers button[data-ruler-strip]:active{transform:none}
+.bodyRulers .brAction,.bodyRulers .brWho,.bodyRulers .brCaption,.bodyRulers .brKeys{display:flex;justify-content:space-between;align-items:center;gap:9px}
+.bodyRulers .brAction{background:#f7e8ba;padding:8px 11px;line-height:1.45;font-weight:590}
+.bodyRulers .brAction button,.bodyRulers .brWho button{flex:none;padding:5px 8px;min-height:44px;font-size:16px;white-space:nowrap}
+.bodyRulers .brAction button{border-color:#d59848;background:#fff8e4;color:#784716}
+.bodyRulers .brBench{background:var(--soft);border:1px solid var(--line);padding:10px 13px}
+.bodyRulers .brWho{line-height:1.35;min-height:44px}
+.bodyRulers .brCaption{color:var(--muted);font-size:14px;gap:2px;flex-wrap:wrap}
+.bodyRulers .brKeys{margin:10px 0}
+.bodyRulers .brKeys button{min-height:47px}
+.bodyRulers [data-ruler-next]{background:var(--br-blue);color:#fff;border-color:var(--br-blue);font-size:18px;letter-spacing:.03em;flex:1}
+.bodyRulers .brSay{color:var(--ink);min-height:3.1em}
+.bodyRulers .brResults{border-top:1px dashed var(--line);margin:12px 0 4px;padding-top:9px}
+.bodyRulers h2,.bodyRulers h3{margin:0;font:700 20px/1.5 system-ui,sans-serif}
+.bodyRulers h3{font-size:17px}
+.bodyRulers .brResults>div{display:grid;grid-template-columns:4.2em minmax(0,1fr) 4.5em;align-items:center;gap:5px;font-size:16px;margin:8px 0;white-space:nowrap}
+.bodyRulers .brResults b{color:var(--br-green);text-align:right}
+.bodyRulers .brCount{display:flex;gap:2px;border-radius:4px;overflow:hidden;height:17px}
+.bodyRulers .brCount i{background:#108578;flex:1}
+.bodyRulers .brCount i:nth-child(even){background:#5dc2b3}
+.bodyRulers .brTry,.bodyRulers .brStory{padding:15px}
+.bodyRulers .brTry{background:var(--soft);color:var(--ink)}
+.bodyRulers .brTry button{border-color:var(--edge);color:var(--pine)}
+.bodyRulers .brStory{background:#f8edcc}
+.bodyRulers .brStory button{border-color:#daa153;color:#764000}
+.bodyRulers .brPrints{max-width:365px;margin:auto}
+.bodyRulers .brStory p,.bodyRulers .brTry p{margin-top:6px}
+.bodyRulers .brStory button,.bodyRulers .brTry button{width:100%;margin-top:10px}
+.bodyRulers .brWhy{padding-top:8px}
+.bodyRulers .brOldWords{min-height:3.1em}
+@media(max-width:365px){
+ .bodyRulers{font-size:16px}
+ .bodyRulers .brBench,.bodyRulers .brAction,.bodyRulers .brTry,.bodyRulers .brStory{padding:8px}
+ .bodyRulers .brAction,.bodyRulers .brWho{gap:6px}
+ .bodyRulers .brAction button,.bodyRulers .brWho button{font-size:16px;padding:5px}
+ .bodyRulers .brCaption{font-size:15px}
+ .bodyRulers .brModes button{font-size:18px}
+ .bodyRulers .brResults>div{font-size:15px}
+}
+
+.bodyRulers .brLinks{display:flex;gap:7px;flex-wrap:wrap}
+.bodyRulers .brLinks button{background:transparent;color:var(--pine);min-height:44px;flex:1 0 auto;border:0;text-decoration:underline;text-underline-offset:5px;font-size:16px;padding:2px}
+.bodyRulers .brTry,.bodyRulers .brStory{scroll-margin-top:12px}
+.brDiary label{display:flex;align-items:center;gap:8px;margin-top:9px}
+.brDiary label span{width:5em}
+.brDiary input{font-size:18px;min-height:45px;width:76px;text-align:center;border:1.5px solid var(--muted);border-radius:11px;background:#fff}
+.bodyRulers .brDiary p{font-size:16px}
+.bodyRulers .brCompare:not(:empty){padding:9px;font-weight:600;color:#07564a;background:#fffefa;border-radius:10px}

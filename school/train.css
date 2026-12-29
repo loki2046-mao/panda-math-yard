@@ -1,0 +1,90 @@
+@media screen {
+.frontDeck{margin:0 0 18px}
+.deckSwitch{display:flex;align-items:center;gap:22px;margin:0 0 10px}
+.yard .deckSwitch button{font-size:17px;font-weight:650;color:var(--muted);border:0;border-radius:0;padding:6px 0}
+.yard .deckSwitch [aria-pressed=true]{color:var(--ink);font-weight:850;box-shadow:inset 0 -4px #ffbe36}
+#trainStation{--night:#23265d;display:grid;grid-template-columns:39% 61%;grid-template-areas:"tickets scene" "prompt scene" "read scene" "keys scene";grid-template-rows:auto 1fr auto auto;isolation:isolate;overflow:hidden;background:var(--night);color:#fff9dc;border-radius:24px;text-align:left;position:relative;min-width:0}
+#trainStation[data-sky="1"]{--night:#3459a4}
+#trainStation[data-sky="2"]{--night:#12396b}
+.railTop,.railKeys,.railPrompt,.railRead{margin-inline:clamp(18px,2.15vw,32px);min-width:0;position:relative;z-index:1}
+.railArt{grid-area:scene;position:relative;display:grid;align-items:end;min-width:0;align-self:stretch}
+.railArt:before{content:"";position:absolute;inset:0 auto 0 0;width:18px;background:linear-gradient(90deg,var(--night),transparent);z-index:1;pointer-events:none}
+.railArt svg{display:block;width:100%;overflow:hidden}
+.railTop{grid-area:tickets;display:flex;align-items:center;justify-content:space-between;min-height:48px;margin-top:12px}
+#trainTickets{display:flex;align-items:center}
+.railFlag{letter-spacing:.05em;font-size:15px;font-weight:750;color:#ffdf80;display:flex;align-items:center;gap:9px}
+.railFlag:before{content:"";display:inline-block;height:14px;width:14px;transform:rotate(12deg);background:#ffda55;clip-path:polygon(50% 0%,64% 32%,99% 35%,74% 62%,80% 100%,50% 80%,17% 99%,23% 63%,0 34%,37% 32%)}
+.railPals{display:flex;gap:3px;margin-left:8px}
+.railFlag+.railPals svg:nth-last-child(n+4){display:none}
+#trainStation .railKeys .railStory{font-size:16px;padding-inline:8px}
+#trainStation .railKeys .railNext:has(+.railStory:not([hidden])){font-size:16px;padding-inline:6px}
+.railPals svg{width:32px;display:block}
+.railReset{color:#fff8d7;min-width:44px;min-height:44px;margin-right:-8px}
+.railPrompt{grid-area:prompt;align-self:center;padding:9px 0 15px}
+#trainStation .railPrompt h2{color:#fffdea;font-weight:850;letter-spacing:-.025em;font-size:clamp(23px,2.45vw,30px);line-height:1.28;margin:0;text-wrap:balance}
+.railPrompt p{font-size:18px;line-height:1.48;font-weight:600;margin:7px 0 0;color:#f1ecff;text-wrap:balance}
+.railRead{grid-area:read;display:flex;align-items:center;min-height:55px;padding-block:5px 9px;line-height:1.38;font-size:16px;font-weight:650;color:#ffdf83;text-wrap:balance}
+#trainStation[data-win=true] .railRead{font-size:21px;color:#ffdf80;font-variant-numeric:tabular-nums}
+.railKeys{grid-area:keys;display:flex;align-items:center;gap:10px;padding-bottom:25px}
+#trainStation .railKeys button{background:#ffcc42;color:#2d2442;border-radius:16px;padding:8px 12px;min-height:52px;font-size:19px;font-weight:800;line-height:1.2;box-shadow:0 4px #dd812c;white-space:nowrap}
+#trainStation .railKeys .railAdd{flex:1}
+#trainStation .railKeys .railGo{background:#fff4cc;color:#142e3a;box-shadow:0 4px #bc923d;flex:.64}
+#trainStation .railKeys .railTake{background:#494679;color:#fff8eb;box-shadow:0 4px #17183b;width:50px;padding:0;font-size:27px}
+#trainStation .railKeys button:active{box-shadow:none;transform:translateY(3px)}
+#trainStation .railKeys button:disabled{opacity:.5}
+#trainStation button:focus-visible{outline:3px solid white;outline-offset:5px}
+#trainStation button[hidden],.frontDeck [hidden]{display:none!important}
+#trainStation[data-win=true] .railRide{animation:rollingOut 1.55s .15s cubic-bezier(.62,-.02,.77,.61) both}
+.railSocket,.railArt svg>[id^="rider"]{cursor:pointer}
+.railArrival{animation:stationCheer .6s 1.5s cubic-bezier(.2,.88,.25,1.12) both;transform-origin:360px 345px}
+@keyframes stationCheer{from{transform:translateY(190px) scale(.5);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+.puff{animation:softPuff 2.8s ease-out 2;transform-origin:662px 206px}
+.railYell{animation:standUp .48s ease-in-out 2}
+@keyframes rollingOut{0%{transform:translateX(0)}12%{transform:translateX(-10px)}100%{transform:translateX(740px)}}
+@keyframes softPuff{0%{opacity:.25;transform:scale(.35)}38%{opacity:.85}100%{opacity:0;transform:scale(1.2) translate(-10px,-12px)}}
+@keyframes standUp{50%{transform:translateY(-19px) rotate(7deg)}}
+#paper .railLink{width:100%;background:#26295f;color:#fffbdc;display:flex;align-items:center;text-align:left;justify-content:flex-start;border-radius:16px;padding:10px 15px;gap:12px;margin-block:12px;font-size:18px}
+.railLink svg:first-child{width:50px;flex:none}
+.railLink span{flex:1}
+.railLink small{display:block;font-size:14px;line-height:1.5;font-weight:500}
+.trainPage .topline{margin:14px 0 20px}
+@media(max-width:900px) and (min-width:761px){
+ .railTop,.railPrompt,.railRead,.railKeys{margin-inline:15px}
+ .railKeys{gap:6px}
+ #trainStation .railKeys button{font-size:17px;padding-inline:8px}
+ #trainStation .railKeys .railTake{width:44px}
+ .railPrompt p{font-size:16px}
+ .railPals svg{width:27px}
+}
+@media(max-width:760px){
+ .frontDeck{margin-bottom:13px}
+ #trainStation{grid-template-columns:minmax(0,1fr);grid-template-areas:"tickets" "prompt" "scene" "read" "keys";grid-template-rows:auto;border-radius:19px}
+ .railArt:before{display:none}
+ .railTop,.railPrompt,.railRead,.railKeys{margin-inline:16px}
+ .railTop{margin-top:0;min-height:40px}
+ .railReset{margin-right:-10px}
+ .railFlag{font-size:14px}
+ .railPrompt{text-align:center;padding:0 0 4px}
+ #trainStation .railPrompt h2{font-size:clamp(20px,5.8vw,29px);line-height:1.35}
+ .railPrompt p{font-size:16px;margin-top:3px;line-height:1.4}
+ .railRead{min-height:43px;justify-content:center;text-align:center;font-size:15px;margin-inline:8px;padding-block:8px}
+ .railKeys{gap:9px;padding-bottom:20px}
+ #trainStation .railKeys button{font-size:18px;padding:6px 10px;min-height:48px}
+ .deckSwitch{margin:-10px 0 9px}
+ #trainStation[data-win=true] .railRead{font-size:18px}
+ .railPals svg{width:28px}
+}
+@media(max-width:360px){
+ .railTop,.railPrompt,.railKeys{margin-inline:12px}
+ .railRead{font-size:14px}
+ #trainStation .railKeys button{font-size:17px;padding-inline:7px}
+ #trainStation .railKeys .railTake{width:44px}
+ .railKeys{gap:7px}
+ .railPrompt p{font-size:15px}
+ #trainStation .railPrompt h2{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){
+ #trainStation .railArrival{display:none}
+ #trainStation .railRide,#trainStation .puff,#trainStation .railYell{animation:none!important}
+}
+}

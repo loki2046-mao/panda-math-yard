@@ -1,0 +1,12 @@
+@media screen{
+ :root,.wh-lesson{--paper:#faf6ee;--ink:#1c2240;--pine:#2c3478;--green:#2c3478;--yellow:#f4b526;--mute:#5b6075;--muted:#5b6075;--faint:#e2dacb;--line:#e2dacb;--display:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+ html,body,#page{background:var(--paper)}
+ #desk,.pencil,.rule,.holes,.margin{display:none}
+ #page{box-shadow:none}
+ #page header{border-color:var(--ink)}
+ .wh-lesson .wh-wheels i{background:#205d4b}
+ .wh-lesson .wh-wheels i:nth-child(n+3){background:var(--orange)}
+ .wh-lesson .wh-msg.wh-positive,.wh-lesson .wh-result.wh-positive{color:#13654c}
+ .wh-lesson .wh-btn.wh-main:hover{background:var(--ink)}
+ .wh-lesson .wh-keypad .wh-btn:hover{color:var(--ink);background:#f0eadf}
+}

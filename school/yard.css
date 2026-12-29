@@ -1,0 +1,231 @@
+/* A quiet frame shared by the library, manipulatives and textbook finder. */
+@media screen {
+ :root{--display:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+ body{padding:0}
+ #paper:not(.original){background:var(--paper);box-shadow:none;width:min(100%,1000px);padding:16px 24px 40px}
+ #paper:not(.original):before,#paper:not(.original):after,.cap h1:before{display:none}
+ #paper.yard{max-width:none;width:min(100%,1104px);padding:0 24px 40px;--spring:cubic-bezier(.22,1,.36,1)}
+ .yard button{min-height:44px;letter-spacing:normal;font-weight:600}
+ .yard :is(h1,h2,h3),.cap h1,.gameBoard h1,.storyName b{font-family:var(--display);font-weight:700;letter-spacing:0}
+ .yard h1,.yard h2,.yard h3{margin:0}
+ .yard h2,.yard h3{line-height:1.4;font-size:20px}
+ .yard h2 small{font:500 14px/20px var(--display);color:var(--muted);margin-left:12px}
+ .yardHeader{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:32px;min-height:88px}
+ .yardHeader h1{display:flex;gap:8px;align-items:center;font-size:24px;line-height:32px;white-space:nowrap;color:var(--ink)}
+ .yardHeader h1 svg{width:40px;flex:none}
+ .yard .find{position:relative;justify-self:center;max-width:504px}
+ .yard .find label{border:1px solid #82849a;background:white;border-radius:12px;gap:8px;min-width:0}
+ .yard .find label:focus-within{border-color:var(--pine);box-shadow:0 0 0 3px #ffe6a3}
+ .yard .findLine{gap:8px}
+ .yard .byPages{color:var(--ink);background:var(--butter);white-space:nowrap;padding:0 16px;border-radius:12px;font-size:16px}
+ .yard .byPages .ic{color:inherit}
+ .yard #query{height:44px;min-height:44px}
+ .yard #meta{gap:16px;font-size:14px;justify-content:end;color:var(--ink);margin:0}
+ .yard #meta button{gap:4px;min-width:44px}
+ .yard #meta{font-variant-numeric:tabular-nums}
+ .yard #meta .ic{height:20px;width:20px;color:var(--pine)}
+ .yard #meta .on{color:var(--pine);box-shadow:inset 0 -2px var(--pine);border:none}
+ .yard #topicTips{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:white;z-index:8;padding:12px;border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 15px #181e4724;gap:4px}
+ .yard .topicTip{background:var(--soft);color:var(--pine);font-size:14px;border-radius:8px;padding:0 12px;min-height:44px}
+ .yard .resume{display:flex;justify-content:start;gap:12px;width:100%;font-size:16px;text-align:left;margin-bottom:12px;border-radius:8px;background:var(--soft);color:var(--pine);padding:8px 16px}
+ .resume span{font-size:14px;white-space:nowrap;font-weight:500}
+ .resume .ic{margin-left:auto}
+ /* One scene, eight full-size hit areas, live arithmetic. */
+ #farm{position:relative;isolation:isolate;border-radius:24px;background:#def4f7;overflow:hidden;text-align:center;padding:24px 0 0}
+ .meadow{position:absolute;inset:0 0 64px;z-index:-1;pointer-events:none}
+ .meadow svg{position:absolute;bottom:0;display:block}
+ .hills{width:100%;height:74%}
+ .mill,.orchard{width:22%;max-height:72%;bottom:19%!important}
+ .meadow .clouds{display:none}.mill{left:-1%}.orchard{right:1%}
+ .sails{transform:rotate(27deg)}
+ .yard .pet{--tilt:-4deg}
+ .riddle h2{font-size:30px;line-height:40px;color:var(--ink);text-wrap:balance}
+ .riddle em{font:700 36px/1 var(--display);color:#bd4322;vertical-align:-1px}
+ .riddle p{font-size:16px;line-height:24px;margin-top:4px;color:#343654;font-weight:550}
+ .yard .restart{position:absolute;top:12px;right:12px;width:44px;height:44px;color:var(--pine);background:#ffffffbd;border-radius:50%}
+ .restart .ic{height:20px;width:20px}
+ .flock{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));max-width:864px;margin:16px auto 24px;width:86%}
+ .pet{flex-direction:column;gap:4px;position:relative;border-radius:16px;touch-action:manipulation}
+ .pet svg{display:block;width:90%;max-width:94px;pointer-events:none;transform:rotate(var(--tilt,-4deg));transition:transform .3s var(--spring)}
+ .pet:nth-child(2n){--tilt:5deg}.pet:nth-child(3n){--tilt:0deg}
+ .feet{display:flex;gap:4px;height:14px;align-items:center}
+ .feet i{width:11px;height:11px;background:#384cc2;border-radius:50%;box-shadow:0 1px 0 #ffffffa0}
+ .feet i:nth-child(n+3){background:#df452c}
+ .pet .change{position:absolute;top:0;right:0;color:#8b2716;background:#fffdf6;font-size:16px;border-radius:12px;padding:2px 4px;font-weight:700;opacity:0;pointer-events:none}
+ .farmStrip{display:flex;align-items:center;justify-content:center;gap:32px;padding:8px 24px;min-height:64px;background:#fff6db}
+ #farmCount{display:flex;align-items:center;gap:32px;font-size:16px;line-height:24px;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+ #farmCount b{font-size:20px}
+ #farmCount strong{color:#ab3b21;font-weight:650;min-width:5em;text-align:left}
+ #farm[data-win="true"] strong,#farm[data-win="true"] #farmHint{color:#006849}
+ #farmLesson{background:var(--pine);border-radius:12px;min-width:124px;padding:8px 16px;box-shadow:none;color:white;flex-direction:row;font-size:16px;transition:background-color .25s var(--spring);gap:8px}
+ #farmLesson>.ic{width:18px;height:18px}
+ #farmLesson:active{transform:translateY(1px)}
+ #farm[data-win="true"] #farmLesson{background:#ffcf54;color:var(--ink)}
+ /* The catalogue has a single persistent way back even in the longest topic. */
+ #directoryArea{margin:16px 0}
+ .catalogBar,.filterHead{display:flex;align-items:center;gap:16px;background:var(--paper);min-height:56px}
+ .filterHead{border-bottom:1px solid var(--line);margin:8px 0}
+ .catalogBar{position:sticky;top:0;z-index:3}
+ .catalogBar h2,.filterHead h2{margin-right:auto;display:flex;align-items:center}
+ .catalogBar button,.filterHead button,.parkBar .text{font-size:16px;color:var(--pine);gap:6px}
+ .fold .ic,.groupToggle .ic{transition:transform .3s var(--spring);width:18px}
+ .fold[aria-expanded=false] .ic{transform:rotate(90deg)}
+ .fold[aria-expanded=true] .ic{transform:rotate(-90deg)}
+ .yard #grades{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:4px 0 12px;border:0}
+ .yard #grades button{border-radius:12px;min-height:60px;background:var(--soft);color:var(--ink);font-size:16px;gap:6px;border:1px solid var(--line);transition:background-color .24s var(--spring)}
+ #grades strong{font-size:24px;font-weight:700;line-height:28px;font-variant-numeric:tabular-nums}
+ .yard #grades button.on{background:var(--pine);color:white;border-color:var(--pine);box-shadow:inset 0 -4px var(--butter)}
+ .unit,.yard .entry{border-bottom:1px solid var(--rule)}
+ .unit h3{font-size:18px;position:sticky;top:56px;background:var(--paper);z-index:1}
+ .groupToggle{width:100%;text-align:left;justify-content:start;scroll-margin-top:56px;padding:16px 8px;gap:16px}
+ .groupName{display:flex;align-items:center;gap:24px;min-width:0;flex:1}
+ .groupName small{display:block;font-size:14px;line-height:20px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:450;color:var(--muted);min-width:0}
+ .groupToggle .size{font-size:14px;font-weight:500;white-space:nowrap;color:var(--muted)}
+ .groupToggle[aria-expanded=true]{color:var(--pine)}
+ .groupToggle[aria-expanded=true] .ic{transform:rotate(90deg)}
+ .groupToggle[aria-expanded=true] small{display:none}
+ .groupToggle[aria-expanded=true]{box-shadow:inset 0 -1px var(--line)}
+ .yard .entry{scroll-margin-top:128px;font-size:16px;min-height:52px;padding:8px;line-height:24px}
+ .yard .entry small{font:500 14px/20px var(--display);color:var(--muted);white-space:nowrap}
+ .unit .rows{padding:0 8px 16px 40px}
+ .yard .familyTools{border:0;margin:4px 0;padding:0}
+ .yard .storyName b{font-size:20px}
+ .yard .parkShelf{margin:16px 0 0}
+ .parkBar{min-height:56px}
+ .yard .toyStrip{gap:12px;margin:4px 0 12px}
+ .toyStrip.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .yard .toyStrip .peekLab{background:#f3eee5;color:var(--ink);border:0;border-radius:16px;display:flex;flex-direction:column;gap:8px;padding:16px 8px;justify-content:start;text-align:center;box-shadow:none;font-size:16px;line-height:24px}
+ .yard .peekLab svg:first-child{width:100%;height:96px}
+ .yard .peekLab .ic{display:none}
+ .yard .parkShelf summary{border:0;padding:8px 4px;gap:8px}
+ #parkAll[open]>summary{position:sticky;top:0;z-index:2;background:var(--paper)}
+ #parkAll .openLabel,#parkAll[open] .closedLabel{display:none}
+ #parkAll[open] .openLabel{display:inline}
+ .restLabs details{border-top:1px solid var(--line)}
+ .restLabs summary{justify-content:start;min-height:56px}
+ .restLabs summary:after{margin-left:auto;margin-right:8px}
+ .restLabs summary small{color:var(--muted);font-weight:500}
+ .yard .toTop{z-index:4}
+ .yard footer{padding:24px 8px 0;font-size:14px;line-height:24px;text-wrap:pretty}
+ .yard .empty{padding:48px 0;font-size:16px}
+ .volumes #series{font-size:16px;white-space:nowrap;min-width:0;text-overflow:ellipsis}
+}
+@media screen and (max-width:880px){
+ .yardHeader{gap:16px}
+ .yardHeader h1{font-size:20px;gap:4px}
+ .yardHeader h1 svg{width:32px}
+ .yard #meta{gap:8px}
+ .yard #grades{gap:8px}
+ .flock{width:90%}
+ .yard .toyStrip{gap:8px}
+ .yard .toyStrip .peekLab{font-size:14px}
+}
+@media screen and (max-width:730px){
+ #paper:not(.original){padding:12px max(14px,4vw) calc(25px + env(safe-area-inset-bottom))}
+ #paper.yard{padding:8px 16px calc(24px + env(safe-area-inset-bottom))}
+ .yardHeader{grid-template-columns:1fr auto;gap:8px 4px;margin:0 0 16px;min-height:0}
+ .yard .find{grid-column:1/-1;grid-row:2;max-width:none}
+ .yard #meta{grid-column:2;grid-row:1;gap:12px}
+ .yard .byPages{padding:0 12px;font-size:16px}
+ .yard .byPages .ic{display:block}
+ .yard .findLine{gap:8px}
+ .yard .resume{margin:-4px 0 12px;font-size:14px;gap:8px;padding:4px 12px}
+ #farm{border-radius:16px;padding-top:16px}
+ .riddle h2{font-size:24px;line-height:32px}
+ .riddle em{font-size:30px}
+ .riddle p{font-size:14px;line-height:20px}
+ .yard .restart{top:8px;right:8px;background:none}
+ .yard .restart .ic{width:18px}
+ .flock{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 0;max-width:392px;margin:12px auto 16px;width:93%}
+ .pet svg{width:60px;max-width:100%}
+ .pet .change{font-size:14px}
+ .feet{gap:3px;height:10px}
+ .feet i{width:9px;height:9px}
+ .meadow{bottom:60px}
+ .meadow .mill,.meadow .orchard{display:none}
+ .meadow .clouds{display:block;inset:0 0 auto;width:100%;height:auto}
+ .meadow .hills{height:66%}
+ .farmStrip{padding:8px 12px;justify-content:space-between;gap:4px}
+ #farmCount{display:grid;grid-template-columns:auto auto;gap:0 8px;text-align:left;font-size:14px;line-height:20px}
+ #farmCount span:first-child{grid-column:1/-1}
+ #farmCount b{font-size:16px}
+ #farmCount strong{min-width:0}
+ #farmLesson{min-width:0;padding:8px 12px;gap:4px;font-size:16px}
+ #directoryArea,.yard .parkShelf{margin:12px 0 0}
+ .catalogBar,.parkBar,.filterHead{min-height:48px;gap:12px}
+ .yard h2{font-size:18px;line-height:28px}
+ .yard .riddle h2{font-size:24px;line-height:32px}
+ .yard h2 small{margin-left:8px}
+ .catalogBar button,.parkBar .text,.filterHead button{font-size:14px}
+ .yard #grades{margin:4px 0 0;gap:6px}
+ .yard #grades button{height:auto;min-height:64px;flex-direction:column;gap:0;font-size:14px;line-height:20px;border-radius:10px}
+ #grades strong{font-size:20px;line-height:24px}
+ #catalogBody{margin-top:12px}
+ .unit h3{top:48px}
+ .groupToggle{gap:12px;padding:12px 0;scroll-margin-top:48px}
+ .groupName{display:block;font-size:16px}
+ .groupName small{margin-top:4px}
+ .unit .rows{padding:0 0 8px 0}
+ .yard .entry{padding:8px 4px}
+ .yard .familyTools .storyStart{padding:12px 0;gap:8px;grid-template-columns:26% minmax(0,1fr) 16px}
+ .yard .familyTools .storyStart+.storyStart{border:0}
+ .yard .storyName b{font-size:18px;margin-bottom:4px}
+ .yard .storyName small{font-size:14px;line-height:20px}
+ .yard .toyStrip,.yard .toyStrip.five{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .yard .toyStrip .peekLab{padding:8px 4px;border-radius:12px;gap:4px;font-size:14px;line-height:20px}
+ .yard .toyStrip .peekLab svg:first-child{height:68px}
+ .yard .toyStrip .lessonToy{flex-direction:row;grid-column:span 3;justify-content:start;padding:8px;min-height:52px;background:none;border-bottom:1px solid var(--line);border-radius:0;font-size:16px;gap:12px}
+ .yard .toyStrip .lessonToy svg:first-child{height:52px;width:64px}
+ .yard .toyStrip .lessonToy .ic{display:block;margin-left:auto}
+}
+@media screen and (max-width:365px){
+ #paper.yard{padding-inline:12px}
+ .yardHeader h1{font-size:18px}
+ .yard #meta{gap:4px}
+ .yard #meta .ic{width:16px}
+ .yard #meta button[data-total] .ic{display:none}
+ .yard .byPages{padding-inline:12px}
+ .yard .byPages .ic{display:none}
+ .yard .riddle h2{font-size:20px;line-height:28px}
+ .yard .riddle em{font-size:24px}
+ .pet svg{width:52px}
+ .yard #grades{gap:4px}
+ .yard #grades button{min-height:56px}
+ .farmStrip{padding:8px}
+ #farmLesson{padding:8px;font-size:14px}
+ .catalogBar,.filterHead{gap:8px}
+ .yard .toyStrip .peekLab svg:first-child{height:52px}
+}
+@media screen and (hover:hover){
+ .yard .byPages:hover,#farmLesson:hover{background:#1c2240;color:white}
+ .yard .pet:hover svg{transform:translateY(-5px) rotate(4deg)}
+ .yard #grades button:not(.on):hover,.yard .entry:hover,.yard .peekLab:hover,.yard .groupToggle:hover,.yard .topicTip:hover,.yard .parkList .labLink:hover,.yard .familyTools button:hover{background:#ffedbd;color:var(--ink);box-shadow:none}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ .sails{animation:millturn 4s cubic-bezier(.37,0,.3,1) both}
+ .pet:has(.change) svg{animation:petHop .43s cubic-bezier(.22,1,.36,1)}
+ .pet .change{animation:legGain 1.1s cubic-bezier(.22,1,.36,1) both}
+ .pet:first-child:not(:has(.change)) svg{animation:petHop .62s .6s 2}
+ .flock:has(.change) .pet:first-child:not(:has(.change)) svg{animation:none}
+ .unit .rows:not([hidden]){animation:openRows .3s cubic-bezier(.22,1,.36,1)}
+ @keyframes millturn{from{transform:rotate(-90deg)}to{transform:rotate(27deg)}}
+ @keyframes petHop{0%,100%{transform:rotate(var(--tilt))}42%{transform:translateY(-8px) rotate(8deg)}75%{transform:translateY(1px) rotate(-3deg)}}
+ @keyframes legGain{0%{transform:translateY(12px);opacity:0}25%,66%{opacity:1;transform:translateY(-2px)}100%{opacity:0;transform:translateY(-14px)}}
+ @keyframes openRows{from{opacity:0;transform:translateY(6px)}}
+}
+@media (prefers-reduced-motion:reduce){.yard *{animation:none!important;transition:none!important}}
+@media screen{
+ .pageFinder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:16px;align-items:end;padding:16px 0}
+ .pageFinder label{display:grid;min-width:0;gap:8px;font-size:16px;font-weight:600}
+ .pageFinder select{min-width:0;width:100%;border:1px solid var(--muted);color:var(--ink);border-radius:10px;background:white;min-height:48px;padding:8px;font:inherit;text-overflow:ellipsis}
+ #findNote{font-size:16px;color:var(--muted)}
+ .volumes .bookSeries{background:var(--soft);border:none;padding:8px 12px}
+ .volumes .bookSeries label{flex:none}
+ .volumes .bookSeries select{max-width:none}
+ .yard #parkAll .restLabs details:not([open])>summary:after{transform:rotate(45deg) translateY(-3px)}
+}
+@media screen and (max-width:730px){
+ .pageFinder{grid-template-columns:minmax(0,1fr)}
+ .volumes .bookSeries{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:0;background:none}
+ .volumes .bookSeries select{width:100%}
+}
